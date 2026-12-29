@@ -1,0 +1,105 @@
+{
+  "date": "29/12/2026",
+  "groups": [
+    [
+      {
+        "n": "Soja",
+        "v": "580",
+        "u": "$/t",
+        "var": -5000
+      },
+      {
+        "n": "Trigo",
+        "v": "332,40",
+        "u": "$/t",
+        "var": 300
+      },
+      {
+        "n": "Girasol",
+        "v": "S/C",
+        "u": "$/t",
+        "var": 0
+      }
+    ],
+    [
+      {
+        "n": "Novillitos",
+        "v": "4,52",
+        "u": "$/kg",
+        "var": 320
+      },
+      {
+        "n": "Vaquillonas",
+        "v": "4,45",
+        "u": "$/kg",
+        "var": 200
+      },
+      {
+        "n": "Vacas",
+        "v": "3,20",
+        "u": "$/kg",
+        "var": -50
+      }
+    ],
+    [
+      {
+        "n": "Oficial",
+        "v": "1.630",
+        "u": "ARS",
+        "var": null,
+        "porcentaje": true
+      },
+      {
+        "n": "Blue",
+        "v": "1.720",
+        "u": "ARS",
+        "var": null,
+        "porcentaje": true
+      },
+      {
+        "n": "MEP",
+        "v": "1.648,10",
+        "u": "ARS",
+        "var": null,
+        "porcentaje": true
+      },
+      {
+        "n": "CCL",
+        "v": "1.742,30",
+        "u": "ARS",
+        "var": null,
+        "porcentaje": true
+      }
+    ],
+    [
+      {
+        "n": "Merval",
+        "v": "93.002,73",
+        "u": "pts",
+        "var": -0.3594,
+        "porcentaje": true
+      },
+      {
+        "n": "NASDAQ",
+        "v": "24.980,47",
+        "u": "pts",
+        "var": -0.439,
+        "porcentaje": true
+      },
+      {
+        "n": "S&P 500",
+        "v": "7.450,25",
+        "u": "pts",
+        "var": -0.4011,
+        "porcentaje": true
+      },
+      {
+        "n": "Bovespa",
+        "v": "168.300,00",
+        "u": "pts",
+        "var": 0.7803,
+        "porcentaje": true
+      }
+    ]
+  ]
+}

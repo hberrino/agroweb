@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '35 21 * * *' # 18:35 en Argentina
 permissions:
   contents: read
   pages: write
@@ -21,6 +23,7 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
+      - run: node frontend/mercados.mjs
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

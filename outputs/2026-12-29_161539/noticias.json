@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "fecha_busqueda": "2026-12-29",
+  "estado": "completo",
+  "cobertura": "Del 30 de noviembre al 29 de diciembre de 2026, hora argentina. Consultas sobre el agro nacional, Necochea y Quequén, el sudeste bonaerense, el cobre sanjuanino, Vaca Muerta y la producción brasileña. Se revisaron publicaciones oficiales, municipales, empresariales, bursátiles, de agencias y de la prensa regional. Cinco temas seleccionados. Se amplió la ventana de quince días para incluir el acuerdo regional en Puerto Quequén.",
+  "limitaciones": [
+    "La cobertura no es exhaustiva. Los datos oficiales, empresariales y las proyecciones se atribuyen a sus emisores. El alcance regional de N05 corresponde a Sudamérica."
+  ],
+  "noticias": [
+    {
+      "id": "N01",
+      "tema": "Noticias relevantes",
+      "titulo": "La agroindustria argentina superó en once meses el volumen exportado en todo 2025",
+      "alcance": "nacional",
+      "fecha_publicacion": "2026-12-22",
+      "fecha_hecho": null,
+      "fuentes": [
+        {
+          "id": "F01",
+          "medio": "Secretaría de Agricultura, Ganadería y Pesca de la Nación",
+          "titulo": "Hito histórico: Las exportaciones agroindustriales alcanzaron el mayor volumen con 117 millones de toneladas",
+          "url": "https://www.argentina.gob.ar/noticias/hito-historico-las-exportaciones-agroindustriales-alcanzaron-el-mayor-volumen-con-117",
+          "fecha": "2026-12-22",
+          "tipo": "primaria"
+        }
+      ],
+      "resumen": "La Secretaría de Agricultura registró 117 millones de toneladas entre enero y noviembre, con un aumento interanual del 11 %.",
+      "impacto": "Permite distinguir el avance en volumen del crecimiento en dólares e identificar los complejos exportadores con mayores subas.",
+      "limitaciones": [
+        "Fuente primaria única elaborada con datos del INDEC. Es un acumulado parcial, sin diciembre. No equivale a ingresos netos ni liquidación de divisas."
+      ],
+      "hechos": [
+        {
+          "texto": "Agricultura informó el 22 de diciembre que entre enero y noviembre de 2026 el sector exportó 117 millones de toneladas, 11 % más interanual y máximo histórico para esos once meses. La Subsecretaría de Mercados Agroalimentarios e Inserción Internacional procesó datos del INDEC.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "El monto ascendió a USD 54.092 millones, 14 % por encima de enero-noviembre de 2025. Tanto el monto como el volumen ya superaron el año calendario 2025.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "En 34 complejos subió el valor exportado. Las variaciones interanuales incluyeron colza 124 %, girasol 68 %, maíz 35 %, trigo 34 % y bovinos 31 %.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "Trece complejos marcaron máximos de ventas. Entre ellos figuran bovinos, girasol, apicultura y legumbres.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "Otros 34 productos sin exportaciones registradas en 2025 generaron en conjunto USD 17,6 millones. Entre ellos hubo aceite de lino y almendras sin cáscara.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "tema": "Provincias",
+      "titulo": "Municipios y universidades firmaron en Quequén una agenda de integración para el sudeste bonaerense",
+      "alcance": "local",
+      "fecha_publicacion": "2026-12-14",
+      "fecha_hecho": "2026-12-10",
+      "fuentes": [
+        {
+          "id": "F01",
+          "medio": "Municipalidad de Balcarce",
+          "titulo": "BALCARCE PARTICIPÓ DE LA FIRMA DEL ACTA DE INTEGRACIÓN PRODUCTIVA DEL SUDESTE BONAERENSE - MUNICIPALIDAD DE BALCARCE",
+          "url": "https://balcarce.gob.ar/2026/12/14/balcarce-participo-de-la-firma-del-acta-de-integracion-productiva-del-sudeste-bonaerense/",
+          "fecha": "2026-12-14",
+          "tipo": "primaria"
+        },
+        {
+          "id": "F02",
+          "medio": "El Eco de Tandil",
+          "titulo": "Quequén: Lunghi fundamentó la estrategia de integración regional",
+          "url": "https://www.eleco.com.ar/la-ciudad/quequen-lunghi-fundamento-la-estrategia-de-integracion-regional",
+          "fecha": "2026-12-10",
+          "tipo": "secundaria"
+        }
+      ],
+      "resumen": "El encuentro regional incluyó propuestas sobre rutas, cargas ferroviarias y acceso a los puertos del sudeste.",
+      "impacto": "Los corredores de carga conectan la producción del interior bonaerense con terminales exportadoras.",
+      "limitaciones": [
+        "El municipio habla de trece partidos en la iniciativa, no de trece firmas constatadas. No se verificaron presupuestos, obras contratadas ni plazos."
+      ],
+      "hechos": [
+        {
+          "texto": "El Acta de Integración Productiva del Sudeste Bonaerense se firmó el jueves 10 de diciembre en Quequén, partido de Necochea, durante el congreso Horizonte Portuario 2040.",
+          "fuentes_ids": [
+            "F01",
+            "F02"
+          ]
+        },
+        {
+          "texto": "Según Balcarce, la iniciativa abarca trece municipios y propone conectar tres polos: Tandil, Necochea-Quequén y Mar del Plata.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "Se plantean mejoras viales, recuperación del ferrocarril de cargas y coordinación logística para las exportaciones. La agenda también abarca inversiones y desarrollo agroindustrial.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "Entre los participantes estuvieron los intendentes de Necochea, Arturo Rojas, de Tandil, Miguel Lunghi, y de Balcarce, Esteban Reino. También hubo representación de Ayacucho, Lobería y Benito Juárez.",
+          "fuentes_ids": [
+            "F01",
+            "F02"
+          ]
+        },
+        {
+          "texto": "El Eco identificó entre los firmantes a Marcelo Aba por la Universidad Nacional del Centro y Fernando Graña por la Universidad Nacional de Mar del Plata.",
+          "fuentes_ids": [
+            "F02"
+          ]
+        },
+        {
+          "texto": "El compromiso institucional sobre el plan estratégico y quinquenal del puerto se firmó en la misma jornada mediante un acta distinta.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "tema": "Minería",
+      "titulo": "Rio Tinto elevó al 35,4 % su participación en la empresa a cargo de Los Azules",
+      "alcance": "regional",
+      "fecha_publicacion": "2026-12-21",
+      "fecha_hecho": null,
+      "fuentes": [
+        {
+          "id": "F01",
+          "medio": "McEwen Inc.",
+          "titulo": "McEwen Inc. - McEwen Copper: Rio Tinto Increases Interest to 35.4%",
+          "url": "https://www.mcewenmining.com/investor-relations/press-releases/press-release-details/2026/McEwen-Copper-Rio-Tinto-Increases-Interest-to-35-4/default.aspx",
+          "fecha": "2026-12-21",
+          "tipo": "primaria"
+        },
+        {
+          "id": "F02",
+          "medio": "Rio Tinto",
+          "titulo": "Rio Tinto strengthens performance, exceeds commitments and accelerates growth",
+          "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-strengthens-performance-exceeds-commitments-and-accelerates-growth",
+          "fecha": "2026-12-14",
+          "tipo": "primaria"
+        }
+      ],
+      "resumen": "Una filial compró acciones existentes de McEwen Copper a una subsidiaria de Stellantis por USD 228 millones.",
+      "impacto": "El cambio de accionistas modifica el peso de Rio Tinto en el proyecto de cobre de San Juan, sin transferir al proyecto el precio pagado.",
+      "limitaciones": [
+        "Fuentes corporativas de las partes interesadas. La fecha del comunicado de cierre no prueba la fecha exacta de transferencia. La valuación es implícita."
+      ],
+      "hechos": [
+        {
+          "texto": "Rio Tinto anunció el acuerdo el 14 de diciembre y describió a McEwen Copper como dueña de Los Azules, proyecto cuprífero en San Juan, Argentina. La minera tenía alrededor de 17 % antes de la operación.",
+          "fuentes_ids": [
+            "F02"
+          ]
+        },
+        {
+          "texto": "El 21 de diciembre McEwen confirmó la compra de seis millones de acciones por una filial de Rio Tinto a otra de Stellantis a USD 38 cada una en efectivo. Total: USD 228 millones.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "La participación transferida equivale a 18,2 % de las acciones ordinarias en circulación. Rio Tinto pasó al 35,4 % y quedó como segundo accionista. Ya participaba desde 2022 a través de Nuton.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "Por tratarse de títulos preexistentes, ni McEwen Copper ni McEwen Inc. recibieron fondos de la compraventa. McEwen Inc. conservó el 46,3 %.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "La compañía estima una valuación implícita de USD 1.250 millones por el 100 % de McEwen Copper. El precio unitario fue 27 % superior a los USD 30 de la ronda de octubre de 2024.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "tema": "Energía",
+      "titulo": "Cuatro empresas pidieron incorporar dos áreas del norte de Vaca Muerta al RIGI",
+      "alcance": "regional",
+      "fecha_publicacion": "2026-12-23",
+      "fecha_hecho": "2026-12-22",
+      "fuentes": [
+        {
+          "id": "F01",
+          "medio": "Gobierno de Neuquén",
+          "titulo": "Neuquén impulsa un nuevo desarrollo en Vaca Muerta con inversiones por más de 23.000 millones de dólares",
+          "url": "https://www.neuqueninforma.gob.ar/noticias/2026/12/23/269470-neuquen-impulsa-un-nuevo-desarrollo-en-vaca-muerta-con-inversiones-por-mas-de-23000-millones-de-dolares",
+          "fecha": "2026-12-23",
+          "tipo": "primaria"
+        },
+        {
+          "id": "F02",
+          "medio": "Reuters vía London South East",
+          "titulo": "Argentina's YPF, Shell apply for investment scheme for $23 billion energy projects",
+          "url": "https://www.lse.co.uk/news/argentinas-ypf-shell-apply-for-investment-scheme-for-23-billion-energy-projects-letg62osz0nygfr.html",
+          "fecha": "2026-12-22",
+          "tipo": "secundaria"
+        }
+      ],
+      "resumen": "El plan presentado para La Escalonada y Rincón La Ceniza prevé inversiones por USD 23.068 millones hasta 2051.",
+      "impacto": "La solicitud permite dimensionar el horizonte de inversión y la producción prevista en dos bloques neuquinos.",
+      "limitaciones": [
+        "Reuters recoge información de YPF. Las previsiones surgen del proyecto. No se verificó aprobación del régimen ni ejecución de los montos."
+      ],
+      "hechos": [
+        {
+          "texto": "El 22 de diciembre Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén solicitaron acogerse al Régimen de Incentivo para Grandes Inversiones por La Escalonada y Rincón La Ceniza, en el norte de Vaca Muerta, Neuquén.",
+          "fuentes_ids": [
+            "F01",
+            "F02"
+          ]
+        },
+        {
+          "texto": "La unión transitoria se distribuirá entre Shell Argentina (45 %), YPF (25 %), Pluspetrol (20 %) y Gas y Petróleo del Neuquén (10 %).",
+          "fuentes_ids": [
+            "F01",
+            "F02"
+          ]
+        },
+        {
+          "texto": "El gobierno provincial detalló el 23 de diciembre un plan de USD 23.068 millones de 2026 a 2051 con 1.163 pozos. La Escalonada abarca 242 km² y Rincón La Ceniza, 221 km².",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "El plan estima una meseta de 110.000 barriles de crudo por día entre 2030 y 2050. Desde 2030 prevé 11,7 millones de metros cúbicos diarios de gas asociado.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "La proyección acumulada para las exportaciones del proyecto se ubica en USD 52.325 millones a lo largo de su ciclo.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "tema": "Mundo",
+      "titulo": "Brasil prevé más granos en 2026/27 pese a una baja en el rendimiento medio",
+      "alcance": "regional",
+      "fecha_publicacion": "2026-12-15",
+      "fecha_hecho": "2026-12-15",
+      "fuentes": [
+        {
+          "id": "F01",
+          "medio": "Conab",
+          "titulo": "Produção brasileira de grãos deve registrar 365,3 milhões de toneladas no ciclo 2026/27, segundo a Conab — Companhia Nacional de Abastecimento",
+          "url": "https://www.gov.br/conab/pt-br/assuntos/noticias/producao-brasileira-de-graos-deve-registrar-365-3-milhoes-de-toneladas-no-ciclo-2026-27-segundo-a-conab/",
+          "fecha": "2026-12-15",
+          "tipo": "primaria"
+        }
+      ],
+      "resumen": "Conab calculó una cosecha de 365,3 millones de toneladas y un aumento del área cultivada a 85,3 millones de hectáreas.",
+      "impacto": "La proyección del país vecino ofrece una referencia para seguir la oferta sudamericana de soja y maíz, dos cultivos relevantes para la Argentina.",
+      "limitaciones": [
+        "Fuente primaria única. Son estimaciones revisables, sin efecto demostrado en precios o exportaciones argentinas."
+      ],
+      "hechos": [
+        {
+          "texto": "El 15 de diciembre la Companhia Nacional de Abastecimento (Conab) publicó el tercer relevamiento de granos de Brasil 2026/27. Estima 365,3 millones de toneladas, 4,3 millones más que en la campaña previa.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "La superficie crecería hasta 85,3 millones de hectáreas. El rendimiento promedio nacional bajaría 1,1 %, de 4.327 kg/ha en 2025/26 a 4.281 kg/ha.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "La soja aportaría 181,6 millones de toneladas. Su superficie aumentaría 1,4 % hasta 49,3 millones de hectáreas y su rendimiento bajaría 0,8 % a 3.684 kg/ha.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "En el sur brasileño, lluvias frecuentes ayudaron a la germinación pero generaron erosión e interrupciones de siembra. En el centro-oeste, norte y nordeste hubo resiembras puntuales por períodos secos.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        },
+        {
+          "texto": "Conab estima 147,6 millones de toneladas de maíz en tres cosechas. La segunda, que se siembra tras los cultivos de verano como la soja, aportaría 113,25 millones, alrededor del 77 % del volumen de maíz.",
+          "fuentes_ids": [
+            "F01"
+          ]
+        }
+      ]
+    }
+  ]
+}

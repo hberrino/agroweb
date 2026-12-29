@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "candidatas": [
+    {
+      "noticia_id": "N01",
+      "pagina_url": "https://unsplash.com/photos/a-field-of-wheat-ev_EfwlNKYs",
+      "imagen_url": "https://images.unsplash.com/photo-1659261272520-afd65533182b?w=1800&q=87&fm=jpg&fit=max",
+      "autor": "Annie Spratt",
+      "licencia": "Unsplash License",
+      "licencia_url": "https://unsplash.com/license",
+      "evidencia_permiso": "La ficha individual identifica al autor y habilita la descarga gratuita bajo Unsplash License, que permite reproducción, adaptación y uso comercial.",
+      "derechos": "verificado",
+      "contexto": "ilustrativa",
+      "alt": "Campo de trigo.",
+      "pie": "Trigo en el campo. Foto ilustrativa."
+    },
+    {
+      "noticia_id": "N02",
+      "pagina_url": "https://unsplash.com/photos/rows-of-freight-train-cars-at-a-railyard-BKW9JoDCVf4",
+      "imagen_url": "https://images.unsplash.com/photo-1769837488866-c980d9f976eb?w=1800&q=87&fm=jpg&fit=max",
+      "autor": "Albert Stoynov",
+      "licencia": "Unsplash License",
+      "licencia_url": "https://unsplash.com/license",
+      "evidencia_permiso": "La ficha individual identifica al autor y habilita la descarga gratuita bajo Unsplash License, que permite reproducción, adaptación y uso comercial.",
+      "derechos": "verificado",
+      "contexto": "ilustrativa",
+      "alt": "Filas de vagones de carga en una playa ferroviaria.",
+      "pie": "Vagones de carga. Foto ilustrativa del transporte ferroviario."
+    },
+    {
+      "noticia_id": "N03",
+      "pagina_url": "https://unsplash.com/photos/a-coil-of-copper-wire-on-a-table-TqueZSSAloY",
+      "imagen_url": "https://images.unsplash.com/photo-1707409464255-e78eb873298a?w=1800&q=87&fm=jpg&fit=max",
+      "autor": "Guille B",
+      "licencia": "Unsplash License",
+      "licencia_url": "https://unsplash.com/license",
+      "evidencia_permiso": "La ficha individual identifica al autor y habilita la descarga gratuita bajo Unsplash License, que permite reproducción, adaptación y uso comercial.",
+      "derechos": "verificado",
+      "contexto": "ilustrativa",
+      "alt": "Bobina de alambre de cobre.",
+      "pie": "Alambre de cobre. Foto ilustrativa."
+    },
+    {
+      "noticia_id": "N04",
+      "pagina_url": "https://unsplash.com/photos/oil-pump-jack-silhouetted-against-a-hazy-sunset-RlE1fta2Txg",
+      "imagen_url": "https://images.unsplash.com/photo-1778124691381-ee0ef169500c?w=1800&q=87&fm=jpg&fit=max",
+      "autor": "Nils Huenerfuerst",
+      "licencia": "Unsplash License",
+      "licencia_url": "https://unsplash.com/license",
+      "evidencia_permiso": "La ficha individual identifica al autor y habilita la descarga gratuita bajo Unsplash License, que permite reproducción, adaptación y uso comercial.",
+      "derechos": "verificado",
+      "contexto": "ilustrativa",
+      "alt": "Equipo de bombeo de petróleo al atardecer.",
+      "pie": "Equipo de bombeo en Los Ángeles, Estados Unidos. Foto ilustrativa."
+    },
+    {
+      "noticia_id": "N05",
+      "pagina_url": "https://commons.wikimedia.org/wiki/File:Ronodon%C3%B3polis_colheita_soja_2_%28Roosevelt_Pinheiro%29_28mar09.JPG",
+      "imagen_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Ronodon%C3%B3polis_colheita_soja_2_%28Roosevelt_Pinheiro%29_28mar09.JPG",
+      "autor": "Roosevelt Pinheiro/ABr",
+      "licencia": "CC BY 3.0 Brasil",
+      "licencia_url": "https://creativecommons.org/licenses/by/3.0/br/",
+      "evidencia_permiso": "La ficha de Wikimedia Commons identifica a Roosevelt Pinheiro/ABr y la licencia CC BY 3.0 Brasil. Reproducción con atribución, enlace a la fuente y a la licencia e indicación de cambios.",
+      "derechos": "verificado",
+      "contexto": "ilustrativa",
+      "alt": "Cosecha de soja en el estado brasileño de Mato Grosso.",
+      "pie": "Cosecha de soja en Rondonópolis, Brasil, en marzo de 2009. Foto de archivo."
+    }
+  ]
+}

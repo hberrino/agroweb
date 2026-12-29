@@ -21,3 +21,5 @@ credentials.json
 credentials*.json
 service-account*.json
 serviceAccount*.json
+
+database/*.sqlite*
