@@ -1,14 +1,48 @@
 <!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel='icon' type='image/png' href='/al.png' />
-    <link rel='apple-touch-icon' href='/al.png' />
-    <title>AgroLegales — Prensa Agropecuaria Argentina</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e30">
+  <link rel="icon" href="./favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>AgroLegales | Noticias del agro, economía y negocios</title>
+  <meta name="description" content="Noticias del campo argentino, mercados agropecuarios, ganadería, minería, energía y actualidad. Cotizaciones y clima para el productor.">
+  <link rel="canonical" href="https://agrolegales.online/">
+  <script src="/entrada.js"></script>
+  <style>
+    #root>nav,#root>main:only-of-type:not(.shell):not(.login):not(.desk){font-family:Georgia,serif}
+    #root>nav,#root>nav+main{max-width:800px;margin:2rem auto;padding:0 16px}
+    #intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fffefa,#f6f3e9);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;pointer-events:none}
+    #intro svg{width:min(68vw,320px);height:auto}
+    .welcome #intro{opacity:1;visibility:visible;transition:none;pointer-events:auto}
+    .welcome .initials{animation:appear .52s ease-out both}
+    .welcome .ear{transform-origin:177px 81px;animation:harvest .75s .12s cubic-bezier(.2,.75,.25,1) both}
+    .welcome .rise-line{stroke-dasharray:100;animation:trace .48s .43s both}
+    .welcome .point{animation:up .36s .71s both}
+    .welcome .brand-text{animation:appear .42s .58s both}
+    @keyframes harvest{0%{opacity:0;transform:translate(-23px,-60px) rotate(-38deg)}70%{opacity:1;transform:translate(1px,3px) rotate(4deg)}100%{transform:none}}
+    @keyframes appear{from{opacity:0;transform:translateY(8px)}}
+    @keyframes trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+    @keyframes up{from{opacity:0;transform:translate(-12px,12px)}}
+    @media(prefers-reduced-motion:reduce){#intro{display:none}}
+  </style>
+</head>
+<body>
+  <div id="intro" aria-hidden="true">
+    <svg viewBox="0 0 320 260" fill="#073c2c">
+      <g class="initials">
+        <path fill-rule="evenodd" d="M74 177h31v-5H94l12-30h45l11 30h-11v5h88l6-21h-5q-5 15-23 15h-23V98h-21v42L139 65h-17v5h5L85 172H74Zm35-43 20-49 19 49Z"/>
+      </g>
+      <g class="ear" fill="#d59520" transform="translate(0 0)">
+        <path d="M183 17q-19 21 0 33 19-12 0-33M163 37q19 7 19 25-20-6-19-25M203 37q-19 7-19 25 20-6 19-25M163 55q19 7 19 25-20-6-19-25M203 55q-19 7-19 25 20-6 19-25M163 73q19 7 19 24-20-5-19-24M203 73q-19 7-19 24 20-5 19-24"/>
+      </g>
+      <path class="rise-line" pathLength="100" d="M107 151l17-19 10 8 25-27" fill="none" stroke="#eda91e" stroke-width="6"/>
+      <path class="point" fill="#eda91e" d="M145 111l21-5-5 21z"/>
+      <text class="brand-text" x="160" y="225" text-anchor="middle" font-family="Georgia,serif" font-size="39" font-weight="bold" letter-spacing="-1.5">AgroLegales</text>
+    </svg>
+  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
 </html>

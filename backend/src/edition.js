@@ -3,14 +3,14 @@ import express from 'express';
 import { query, transaction } from './config/edition-store.js';
 import sharp from 'sharp';
 import { randomUUID } from 'node:crypto';
-const slug = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+export const slug = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const insert = name => query('INSERT IGNORE INTO categories(name,slug) VALUES (?,?)',name,slug(name));
 const home='Noticias relevantes';
 if(!(await query('SELECT 1 FROM categories LIMIT 1')).length){
   for(const name of [home,'Provincias','Minería','Energía','Mundo'])await insert(name);
 }
 
-async function edition() {
+export async function edition() {
   const categories = (await query('SELECT name FROM categories ORDER BY sequence_id')).map(c=>c.name);
   const extra=new Map();
   for(const {article_id,category} of await query('SELECT article_id,category FROM article_extra_categories ORDER BY category')){
@@ -21,7 +21,9 @@ async function edition() {
     const data = JSON.parse(row.content);
     const assigned=[row.category,...(extra.get(row.id)||[])];
     return {...data,categories:assigned,kicker:data.kicker||row.category,id:row.id,version:row.version,category:row.category,tag:assigned.join(' · '),
-      date:new Date(row.published).toLocaleDateString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',year:'numeric'}),
+      path:'/noticia/'+row.id+'/'+(slug(data.title).slice(0,90).replace(/-$/,'')||'nota'),
+      publishedAt:new Date(Number(row.published)).toISOString(),
+      date:new Date(Number(row.published)).toLocaleDateString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',year:'numeric'}),
       paragraphs:[data.lead,...data.body.split(/\n+/),data.closing].map(x=>x.trim()).filter(Boolean),
       cover:row.hasPhoto ? '/api/edition/photo/'+row.id+'?v='+row.version : ''};
   });

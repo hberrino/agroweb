@@ -8,14 +8,14 @@ export function Footer({categories,link}) {
   return <footer className="journal-footer">
     <div className="shell">
       <div className="footer-main">
-        <div><a className="footer-brand" href="#inicio">AgroLegales</a>
+        <div><a className="footer-brand" href={location.hostname.endsWith(".github.io")?"#inicio":"/"}>AgroLegales</a>
           <p>Actualidad del campo, las economías regionales y los mercados.</p>
         </div>
         <nav aria-label="Secciones al pie"><h2>Secciones</h2>
           {categories.map(name=><a key={name} href={link(name)}>{name}</a>)}
         </nav>
         <nav aria-label="Información del sitio"><h2>El diario</h2>
-          <a href="#privacidad">Política de privacidad</a>
+          <a href={location.hostname.endsWith(".github.io")?"#privacidad":"/privacidad"}>Política de privacidad</a>
 
           {email&&<a href={'mailto:'+email}>Contacto</a>}
         </nav>
@@ -30,7 +30,7 @@ export function Footer({categories,link}) {
 
 export function Privacy(){
   return <main className="privacy shell">
-    <a href="#inicio"><ArrowLeft size={16}/> Volver a la portada</a>
+    <a href={location.hostname.endsWith(".github.io")?"#inicio":"/"}><ArrowLeft size={16}/> Volver a la portada</a>
     <h1>Política de privacidad</h1>
     <p>Última actualización · 29 de diciembre de 2026</p>
     {(!owner||!address||!email)&&<p className="pending-policy">Borrador. Faltan datos de identificación o contacto del responsable.</p>}

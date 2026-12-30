@@ -1,3 +1,4 @@
+import {publicPages} from './seo.js';
 import edition from './edition.js';
 import express from 'express';
 import { fetchMarkets } from './markets.js';
@@ -37,6 +38,7 @@ app.get('/redactor',(req,res)=>{
   res.set({'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'});
   res.sendFile('index.html',{root:dist});
 });
-app.use(express.static(dist));
+app.use(publicPages(dist));
+app.use(express.static(dist,{index:false}));
 export { refresh };
 export default app;

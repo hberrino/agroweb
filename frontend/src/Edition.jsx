@@ -18,11 +18,15 @@ function normalize(data) {
 }
 const initial = {categories:base, posts:[]};
 const slug = name => name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-export const link = name => name === base[0] ? '#inicio' : '#categoria/' + slug(name);
+const pages=location.hostname.endsWith('.github.io');
+export const link = name => name === base[0] ? (pages?'#inicio':'/') : (pages?'#categoria/':'/categoria/') + slug(name);
+const embedded=document.getElementById('edition-data');
+const bootstrap=embedded?JSON.parse(embedded.textContent):null;
+const currentRoute=()=>location.hash || location.pathname;
 
 export function useEdition() {
-  const [route, setRoute] = useState(location.hash);
-  const [edition, setEdition] = useState(initial);
+  const [route, setRoute] = useState(currentRoute);
+  const [edition, setEdition] = useState(bootstrap||initial);
   const [error, setError] = useState('');
   useEffect(() => {
     let controller;
@@ -43,10 +47,10 @@ export function useEdition() {
       }
     }
     const navigate = () => {
-      setRoute(location.hash);
+      setRoute(currentRoute());
       window.scrollTo({top:0,behavior:'instant'});
     };
-    read();
+    if(!bootstrap) read();
     window.addEventListener('hashchange',navigate);
     window.addEventListener('focus',read);
     return () => {
@@ -65,8 +69,8 @@ export function useEdition() {
     setError('');
   }
   const posts=edition.posts.map(p=>p.categories?p:{...p,categories:[p.category]});
-  const category = edition.categories.slice(1).find(name => link(name) === route);
-  return {...edition, posts, category, route, change, error};
+  const category = edition.categories.slice(1).find(name => link(name) === route || '#categoria/'+slug(name)===route);
+  return {...edition, ready:edition!==initial||!!error, posts, category, route, change, error};
 }
 
 function Wordmark() {
@@ -78,14 +82,28 @@ function Wordmark() {
   </svg></span>egales</span>;
 }
 
-export function Masthead({edition}) {
+function MarketLine({data}){
+  if(!data?.groups)return null;
+  const items=data.groups.flat().map(({n,v,u,var:delta,porcentaje})=>
+    [n,v,u,delta==null?'':(delta>0?'▲ ':delta<0?'▼ ':'= ')+Math.abs(delta).toLocaleString('es-AR')+(porcentaje?'%':'')].filter(Boolean).join(' '));
+  if(data.snapshot)items.unshift('Cotizaciones guardadas · '+data.date);
+  return <div className="ticker" aria-label={'Cotizaciones del '+data.date} role="group">
+    <div className="ticker-window" tabIndex={0}>
+      <div className="ticker-track" style={{'--speed':items.length*4+'s'}}>
+        {[0,1].map(i=><div key={i} aria-hidden={i===1}>{items.map((text,j)=><div key={j}>{text}</div>)}</div>)}
+      </div>
+    </div>
+  </div>
+}
+
+export function Masthead({edition,markets}) {
   const {category, categories} = edition;
 
   const date = new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'America/Argentina/Buenos_Aires'});
   return <header className="paper-head shell">
-    <div className="utility"><time>{date}</time></div>
-    <a className="brand" href="#inicio"><Wordmark/></a>
-    <nav aria-label="Secciones">      <a href="#inicio" aria-current={!category&&edition.route!=='#privacidad'?'page':undefined}>{base[0]}</a>
+    <div className="utility dateline"><time>{date}</time><MarketLine data={markets}/></div>
+    <a className="brand" href={link(base[0])}><Wordmark/></a>
+    <nav aria-label="Secciones">      <a href={link(base[0])} aria-current={!category&&['/','#inicio',''].includes(edition.route)?'page':undefined}>{base[0]}</a>
       <Menu.Root modal={false}>
         <Menu.Trigger>Categorías <ChevronDown size={15}/></Menu.Trigger>
         <Menu.Portal>
@@ -239,7 +257,7 @@ export function Desk({edition,preview,logout}) {
       <button disabled={busy} aria-pressed={manage} onClick={()=>setManage(true)}>Gestionar ({posts.length})</button>
     </div>
     {manage ? <Management edition={edition} onEdit={edit} onChange={sync}/>:<>
-    {saved && <div role="status"><Check size={18}/> Guardada en la base de datos <a href={'/'+link(saved.category)}>Ver en {saved.category} ↗</a></div>}
+    {saved && <div role="status"><Check size={18}/> Guardada en la base de datos <a href={link(saved.category)}>Ver en {saved.category} ↗</a></div>}
     <h1>{form.id?'Editar noticia':'Nueva noticia'}</h1>
     {!form.id&&<div className="import-news">
       <label className="button outline"><Paperclip size={17}/>Adjuntar JSON

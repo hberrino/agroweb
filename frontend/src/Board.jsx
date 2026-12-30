@@ -1,4 +1,4 @@
-import {WeatherPicker} from './WeatherPicker.jsx';
+import {WeatherPicker,defaultPlace} from './WeatherPicker.jsx';
 import { useEffect, useState } from 'react';
 import './board.css';
 
@@ -78,7 +78,7 @@ async function markets(_,signal) {
       if (signal.aborted) throw signal.reason;
     }
   }
-  return {...await json('./mercados.json',signal), snapshot:true};
+  return {...await json(location.hostname.endsWith('.github.io')?'./mercados.json':'/mercados.json',signal), snapshot:true};
 }
 
 function Quotes({title, rows}) {
@@ -95,9 +95,13 @@ function Quotes({title, rows}) {
   </div>;
 }
 
-export default function Board({place,setPlace}) {
-  const w=useWeather(place?.coords || 'necochea');
-  const data = useHourly(markets);
+export function useMarkets(enabled) {
+  return useHourly(markets,enabled?'markets':null);
+}
+
+export default function Board({place,setPlace,data}) {
+  const w=useWeather((place??defaultPlace).coords);
+
   const [grain,cattle,dollar,stocks] = data?.groups ?? [];
   return <section className="producer" aria-labelledby="board-title">
     <div className="board-head">
