@@ -151,7 +151,6 @@ CREATE USER 'agrolegales'@'127.0.0.1' IDENTIFIED BY '$dbpass';
 GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,REFERENCES ON agrolegales.* TO 'agrolegales'@'127.0.0.1';
 EOF
 mysql agrolegales <database/001-edition.sql
-mysql agrolegales <database/002-notas-iniciales.sql
 mysql agrolegales -e 'select count(*) as notas from articles'
 umask 022
 cat > "$unit" <<EOF

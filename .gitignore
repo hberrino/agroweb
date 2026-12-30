@@ -23,3 +23,9 @@ service-account*.json
 serviceAccount*.json
 
 database/*.sqlite*
+
+# Datos editoriales y copias de MySQL
+database/*.sql
+!database/001-edition.sql
+*.sql.gz
+*.dump
