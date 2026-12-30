@@ -7,6 +7,12 @@ async function connect(){
     const pool=createDatabasePool();
     const schema=await readFile(new URL('../../../database/001-edition.sql',import.meta.url),'utf8');
     for(const statement of schema.split(';').map(s=>s.trim()).filter(Boolean)) await pool.query(statement);
+    await pool.query(`CREATE TABLE IF NOT EXISTS category_parents (
+      child VARCHAR(80) PRIMARY KEY,
+      parent VARCHAR(80) NOT NULL,
+      FOREIGN KEY (child) REFERENCES categories(name),
+      FOREIGN KEY (parent) REFERENCES categories(name)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin`);
     const runner=connection=>async (sql,...args)=>(await connection.execute(sql,args))[0];
     return {query:runner(pool),async transaction(work){
       const connection=await pool.getConnection();
@@ -29,6 +35,10 @@ async function connect(){
     PRAGMA foreign_keys=ON;
     CREATE TABLE IF NOT EXISTS categories (
       sequence_id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, slug TEXT NOT NULL UNIQUE
+    );
+    CREATE TABLE IF NOT EXISTS category_parents (
+      child TEXT PRIMARY KEY REFERENCES categories(name),
+      parent TEXT NOT NULL REFERENCES categories(name)
     );
     CREATE TABLE IF NOT EXISTS articles (
       id TEXT PRIMARY KEY, category TEXT NOT NULL REFERENCES categories(name),

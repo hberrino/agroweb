@@ -1,4 +1,4 @@
-import Management from './Management.jsx';
+import Management,{Categories} from './Management.jsx';
 import { useState, useEffect } from 'react';
 import { get } from 'idb-keyval';
 import * as Menu from '@radix-ui/react-dropdown-menu';
@@ -65,12 +65,17 @@ export function useEdition() {
     });
     if(response.status===401)window.dispatchEvent(new Event('admin-expired'));
     if(!response.ok) throw Error(String(response.status));
-    setEdition(await response.json());
+    const updated=await response.json();
+    setEdition(updated);
     setError('');
+    return updated;
   }
   const posts=edition.posts.map(p=>p.categories?p:{...p,categories:[p.category]});
   const category = edition.categories.slice(1).find(name => link(name) === route || '#categoria/'+slug(name)===route);
-  return {...edition, ready:edition!==initial||!!error, posts, category, route, change, error};
+  const tree=edition.tree||edition.categories.map(name=>({name,parent:'',path:[name]}));
+  const label=name=>tree.find(c=>c.name===name)?.path.join(' › ')||name;
+  const branch=name=>tree.filter(c=>c.path.includes(name)).map(c=>c.name);
+  return {...edition, tree, label, branch, ready:edition!==initial||!!error, posts, category, route, change, error};
 }
 
 function Wordmark() {
@@ -96,26 +101,75 @@ function MarketLine({data}){
   </div>
 }
 
+function CategoryMenu({tree}){
+  const [level,setLevel]=useState('');
+  const [compact,setCompact]=useState(()=>matchMedia('(max-width: 760px)').matches);
+  useEffect(()=>{
+    const mq=matchMedia('(max-width: 760px)');
+    const resize=()=>{setCompact(mq.matches);setLevel('')};
+    mq.addEventListener('change',resize);
+    return ()=>mq.removeEventListener('change',resize);
+  },[]);
+  const groups=new Map();
+  for(const c of tree){
+    if(!groups.has(c.parent))groups.set(c.parent,[]);
+    groups.get(c.parent).push(c);
+  }
+  const current=tree.find(c=>c.name===level);
+  function entries(parent){
+    return (groups.get(parent)||[]).map(({name})=>{
+      if(!groups.has(name))return <Menu.Item key={name} asChild>
+        <a href={link(name)}>{name}<ArrowUpRight size={15}/></a>
+      </Menu.Item>;
+      const title=<>{name}<ChevronDown className="next-level" size={16}/></>;
+      if(compact)return <Menu.Item key={name} className="sub-trigger" onSelect={e=>{
+        e.preventDefault();setLevel(name);
+      }}>{title}</Menu.Item>;
+      return <Menu.Sub key={name}>
+        <Menu.SubTrigger className="sub-trigger">{title}</Menu.SubTrigger>
+        <Menu.Portal>
+          <Menu.SubContent className="topics" sideOffset={4} collisionPadding={10}>
+            <Menu.Item asChild><a className="show-section" href={link(name)}>Ver todo en {name}</a></Menu.Item>
+            {entries(name)}
+          </Menu.SubContent>
+        </Menu.Portal>
+      </Menu.Sub>;
+    });
+  }
+  return <Menu.Root modal={false} onOpenChange={()=>setLevel('')}>
+    <Menu.Trigger>Categorías <ChevronDown size={15}/></Menu.Trigger>
+    <Menu.Portal>
+      <Menu.Content className="topics" sideOffset={6} collisionPadding={12} aria-label="Categorías">
+        {compact&&current&&<>
+          <Menu.Item className="sub-trigger" onSelect={e=>{e.preventDefault();setLevel(current.parent)}}>
+            <ArrowLeft size={15}/> Volver a {current.parent||'Categorías'}
+          </Menu.Item>
+          <Menu.Item asChild><a className="show-section" href={link(level)}>Ver todo en {level}</a></Menu.Item>
+        </>}
+        {entries(compact&&current?level:'')}
+      </Menu.Content>
+    </Menu.Portal>
+  </Menu.Root>;
+}
+
 export function Masthead({edition,markets}) {
-  const {category, categories} = edition;
+  const {category,tree}=edition;
+  const current=tree.find(c=>c.name===(category||base[0]));
+  const children=tree.filter(c=>c.parent===current?.name);
 
   const date = new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'America/Argentina/Buenos_Aires'});
   return <header className="paper-head shell">
     <div className="utility dateline"><time>{date}</time><MarketLine data={markets}/></div>
     <a className="brand" href={link(base[0])}><Wordmark/></a>
     <nav aria-label="Secciones">      <a href={link(base[0])} aria-current={!category&&['/','#inicio',''].includes(edition.route)?'page':undefined}>{base[0]}</a>
-      <Menu.Root modal={false}>
-        <Menu.Trigger>Categorías <ChevronDown size={15}/></Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Content className="topics" sideOffset={6} collisionPadding={12}>
-            {categories.map(name=><Menu.Item key={name} asChild>
-              <a href={link(name)}>{name}<ArrowUpRight size={15}/></a>
-            </Menu.Item>)}
-          </Menu.Content>
-        </Menu.Portal>
-      </Menu.Root>
-      {categories.slice(1,5).map(name=><a key={name} href={link(name)} aria-current={category===name?'page':undefined}>{name}</a>)}
+      <CategoryMenu tree={tree}/>
+      {tree.filter(c=>!c.parent).slice(1,5).map(({name})=><a key={name} href={link(name)} aria-current={category===name?'page':undefined} className={current?.path.includes(name)?'active-section':''}>{name}</a>)}
     </nav>
+    {(category||['/','#inicio',''].includes(edition.route))&&(current?.parent||children.length>0)&&
+      <div className="subsections" aria-label="Subcategorías" role="navigation">
+        {current.path.slice(0,-1).map(name=><a key={name} href={link(name)}>← {name}</a>)}
+        {children.map(({name})=><a key={name} href={link(name)}>{name}</a>)}
+      </div>}
   </header>;
 }
 
@@ -160,24 +214,30 @@ function FormatBox() {
 }
 export function Desk({edition,preview,logout}) {
   const {categories,posts,change} = edition;
-  const [manage,setManage]=useState(false);
+  const [tab,setTab]=useState('write');
+  const [filter,setFilter]=useState('');
   function edit(post){
     if((form.title||form.body||form.cover||form.id)&&!window.confirm('¿Reemplazar el contenido del editor?'))return;
     setForm({...post,kicker:post.kicker===post.category?'':post.kicker});
-    setNotice('');setSaved(null);setError('');setAdding(false);setManage(false);
+    setNotice('');setSaved(null);setError('');setTab('write');
     window.scrollTo(0,0);
   }
-  function sync({previous,next,deleted}){
+  function sync({previous,next,deleted,updated}){
     setSaved(null);
-    if(deleted&&form.id===deleted)setForm(blank);
-    const moved=next&&posts.some(p=>p.id===form.id&&p.categories.includes(previous));
-    if(previous)setForm(old=>({...old,
-      categories:old.categories.map(c=>c===previous?next:c).filter(Boolean),
-      ...(moved?{version:old.version+1}:{})}));
+    if(updated&&!updated.categories.includes(filter))setFilter(filter===previous?next:'');
+    if(deleted&&form.id===deleted)return setForm(blank);
+    if(!updated)return;
+    setForm(old=>{
+      const current=updated.posts.find(p=>p.id===old.id);
+      if(old.id&&!current)return blank;
+      const before=posts.find(p=>p.id===old.id);
+      const categories=old.categories.map(c=>c===previous?next:c).filter(c=>updated.categories.includes(c));
+      const changed=before?.categories.some(c=>!updated.categories.includes(c));
+      if(!current||!changed||old.version!==before.version||current.version!==old.version+1)return {...old,categories};
+      return {...old,categories,version:current.version,cover:old.cover===before.cover?current.cover:old.cover};
+    });
   }
   const [form,setForm] = useState(blank);
-  const [name,setName] = useState('');
-  const [adding,setAdding] = useState(false);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   const [saved,setSaved] = useState(null);
@@ -202,18 +262,6 @@ export function Desk({edition,preview,logout}) {
         extraSources?'Se importó solo la primera fuente. Revisá las demás antes de publicar.':''].join(' '));
     } catch(err){setNotice('');setError(err.message)}
     finally{setBusy(false)}
-  }
-  async function create(e) {
-    e.preventDefault();
-    const value = name.trim().replace(/\s+/g,' ');
-    if (!slug(value) || slug(value)==='categorias') return setError('Elegí un nombre de sección diferente.');
-    setBusy(true);
-    try {
-      await change('categories',{name:value});
-      patch({categories:[...form.categories,value]});
-      setName(''); setAdding(false); setError('');
-    } catch(err) {setError(err.message==='409'?'Esa categoría ya existe.':'No se pudo guardar la categoría.')}
-    finally {setBusy(false)}
   }
   async function upload(e) {
     const file = e.target.files[0];
@@ -253,10 +301,12 @@ export function Desk({edition,preview,logout}) {
   return <main className="desk shell">
     <div className="utility"><a href="/"><ArrowLeft size={16}/> Volver al diario</a><b className="desk-brand"><Wordmark/></b><button type="button" onClick={logout}>Cerrar sesión</button></div>
     <div className="desk-tabs">
-      <button disabled={busy} aria-pressed={!manage} onClick={()=>setManage(false)}>{form.id?'Editar noticia':'Nueva noticia'}</button>
-      <button disabled={busy} aria-pressed={manage} onClick={()=>setManage(true)}>Gestionar ({posts.length})</button>
+      <button disabled={busy} aria-pressed={tab==='write'} onClick={()=>setTab('write')}>{form.id?'Editar noticia':'Nueva noticia'}</button>
+      <button disabled={busy} aria-pressed={tab==='manage'} onClick={()=>setTab('manage')}>Gestionar ({posts.length})</button>
+      <button disabled={busy} aria-pressed={tab==='categories'} onClick={()=>setTab('categories')}>Categorías</button>
     </div>
-    {manage ? <Management edition={edition} onEdit={edit} onChange={sync}/>:<>
+    {tab==='categories'?<Categories edition={edition} onChange={sync} onBrowse={name=>{setFilter(name);setTab('manage');window.scrollTo(0,0)}}/>:
+     tab==='manage'?<Management edition={edition} filter={filter} setFilter={setFilter} onEdit={edit} onChange={sync}/>:<>
     {saved && <div role="status"><Check size={18}/> Guardada en la base de datos <a href={link(saved.category)}>Ver en {saved.category} ↗</a></div>}
     <h1>{form.id?'Editar noticia':'Nueva noticia'}</h1>
     {!form.id&&<div className="import-news">
@@ -267,7 +317,6 @@ export function Desk({edition,preview,logout}) {
       {notice&&<p>{notice}</p>}
       {error&&<p role="alert">{error}</p>}
     </div>}
-    <form id="create-category" onSubmit={create}/>
     <form className="workspace" onSubmit={submit}>
       <div className="manuscript">
         <label>Volanta<input placeholder="Tema o lugar" {...field('kicker')}/></label>
@@ -292,12 +341,10 @@ export function Desk({edition,preview,logout}) {
           {categories.map(c=><label key={c}>
             <input type="checkbox" checked={form.categories.includes(c)}
               onChange={e=>{patch({categories:e.target.checked?[...form.categories,c]:form.categories.filter(v=>v!==c)});setError('')}}/>
-            {c}
+            {edition.label(c)}
           </label>)}
         </fieldset>
-        <button type="button" className="new-topic" onClick={()=>{setAdding(!adding);setError('')}}><Plus size={16}/>{adding?'Cancelar':'Nueva categoría'}</button>
-        {adding && <div className="add-row"><input form="create-category" autoFocus aria-label="Nombre de categoría" required maxLength={40} placeholder="Ej. Eventos" value={name} onChange={e=>setName(e.target.value)}/>
-          <button disabled={busy} form="create-category" className="button primary">Crear</button></div>}
+        <button type="button" className="new-topic" onClick={()=>{setTab('categories');window.scrollTo(0,0)}}><Plus size={16}/>Administrar categorías</button>
         <label className="upload">{form.cover?<img src={form.cover} alt="Portada"/>:<ImagePlus/>}
           {form.cover?'Cambiar foto':'Subir foto de portada'}
           <input type="file" disabled={busy} accept="image/jpeg,image/png,image/webp" onChange={upload}/>
@@ -305,11 +352,11 @@ export function Desk({edition,preview,logout}) {
         {form.cover && <><label>Descripción de imagen<input {...field('alt')}/></label><label>Epígrafe y crédito<input {...field('caption')}/></label></>}
         {error && <p role="alert">{error}</p>}
         <button className="button outline" disabled={busy} value="preview"><Eye size={17}/>Vista previa</button>
-        <button className="button primary" disabled={busy||adding} value="publish">{form.id?'Guardar cambios':'Publicar'}<ArrowUpRight size={17}/></button>
+        <button className="button primary" disabled={busy} value="publish">{form.id?'Guardar cambios':'Publicar'}<ArrowUpRight size={17}/></button>
         <small>Publicación local · La foto se optimiza en formato WebP.</small>
       </aside>
     </form>
-    {form.id&&<button className="button outline" onClick={()=>{setForm(blank);setError('');setManage(true)}}>Cancelar edición</button>}
+    {form.id&&<button className="button outline" onClick={()=>{setForm(blank);setError('');setTab('manage')}}>Cancelar edición</button>}
     </>}
   </main>;
 }

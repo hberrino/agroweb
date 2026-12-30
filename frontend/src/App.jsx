@@ -59,7 +59,8 @@ export default function App(){
  },[edition.ready]);
  const [query,setQuery]=useState('');
  const normalize=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
- const visible=posts.filter(p=>p.categories.includes(category||'Noticias relevantes'));
+ const branch=new Set(edition.branch(category||'Noticias relevantes'));
+ const visible=posts.filter(p=>p.categories.some(c=>branch.has(c)));
  const allItems=!category ? [...visible,...featured,...ULTIMAS_REEL] :
    [...visible,...(category==='Provincias'?Object.values(CITY_DATA).flatMap(c=>c.news):[])];
  const sectionItems=allItems.filter(item=>normalize([item.title,item.tag,item.summary,item.author].join(' ')).includes(normalize(query.trim())));
@@ -72,7 +73,7 @@ export default function App(){
  {edition.error&&<p role="alert">{edition.error}</p>}
  {isEditor?<Suspense fallback={null}><Admin edition={edition} preview={setArticle}/></Suspense>:<>
  <Masthead markets={markets} key={'head'+route} edition={edition}/>
- {story?<main className="story-page shell"><article><a className="kicker" href={link(story.category)}>← {story.category}</a><Story item={story} Heading="h1"/></article></main>:privacy?<Privacy/>:<motion.main className="shell" key={route} initial={{opacity:0.4,y:5}} animate={{opacity:1,y:0}} transition={{duration:.28}}>
+ {story?<main className="story-page shell"><article><div className="story-path">{edition.tree.find(c=>c.name===story.category)?.path.map(name=><a className="kicker" key={name} href={link(name)}>{name}</a>)}</div><Story item={story} Heading="h1"/></article></main>:privacy?<Privacy/>:<motion.main className="shell" key={route} initial={{opacity:0.4,y:5}} animate={{opacity:1,y:0}} transition={{duration:.28}}>
  <section className="front"><h1 className="seo-heading">{category||"AgroLegales · Noticias del agro, economía y negocios"}</h1>
    <SectionTitle right={<label className="find-news"><Search size={17}/><input type="search" placeholder="Buscar en la sección" aria-label="Buscar en la sección" value={query} onChange={e=>setQuery(e.target.value)}/></label>}>
      {category || 'Noticias relevantes'}
@@ -91,7 +92,7 @@ export default function App(){
  <section id="en-mi-ciudad"><SectionTitle id="heading-ciudad" right={<label className="city-control">Cobertura local <select value={city} onChange={e=>setCity(e.target.value)}>{Object.entries(cities).map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>}>En mi ciudad</SectionTitle>
  <div className="city-banner"><strong>⌖ {selected.bannerName}</strong><div>{weather?.temp != null ? <span>{weather.temp}°C · Viento {weather.wind} km/h</span> : null}</div></div>
  <div className="local-grid">{selected.news.map(item=><Card key={item.id} item={item} local onOpen={setArticle}/>)}</div></section>
- </>}</motion.main>}<Footer categories={edition.categories} link={link}/></>}
+ </>}</motion.main>}<Footer categories={edition.categories} label={edition.label} link={link}/></>}
  {article&&<Reader item={article} onClose={()=>setArticle(null)}/>}
  </MotionConfig>;
 }

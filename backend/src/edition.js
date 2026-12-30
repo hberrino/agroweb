@@ -3,15 +3,16 @@ import express from 'express';
 import { query, transaction } from './config/edition-store.js';
 import sharp from 'sharp';
 import { randomUUID } from 'node:crypto';
-export const slug = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+import {categoryRoutes,hierarchy,home,slug} from './categories.js';
+export {slug};
 const insert = name => query('INSERT IGNORE INTO categories(name,slug) VALUES (?,?)',name,slug(name));
-const home='Noticias relevantes';
 if(!(await query('SELECT 1 FROM categories LIMIT 1')).length){
   for(const name of [home,'Provincias','Minería','Energía','Mundo'])await insert(name);
 }
 
 export async function edition() {
-  const categories = (await query('SELECT name FROM categories ORDER BY sequence_id')).map(c=>c.name);
+  const tree=await hierarchy();
+  const categories=tree.map(c=>c.name);
   const extra=new Map();
   for(const {article_id,category} of await query('SELECT article_id,category FROM article_extra_categories ORDER BY category')){
     if(!extra.has(article_id))extra.set(article_id,[]);
@@ -27,7 +28,7 @@ export async function edition() {
       paragraphs:[data.lead,...data.body.split(/\n+/),data.closing].map(x=>x.trim()).filter(Boolean),
       cover:row.hasPhoto ? '/api/edition/photo/'+row.id+'?v='+row.version : ''};
   });
-  return {categories,posts};
+  return {categories,tree,posts};
 }
 
 const router = express.Router();
@@ -40,12 +41,7 @@ router.get('/photo/:id',async (req,res)=>{
 
 router.use(auth,express.json({limit:'12mb'}));
 
-router.post('/categories',async (req,res)=>{
-  const name=typeof req.body?.name==='string'?req.body.name.trim():'';
-  if (!slug(name)||name.length>40||slug(name)==='categorias') return res.sendStatus(400);
-  if (!(await insert(name)).affectedRows) return res.sendStatus(409);
-  res.status(201).json(await edition());
-});
+categoryRoutes(router,edition);
 
 router.delete('/articles/:id',async(req,res)=>{
   const version=req.body?.version;
@@ -55,40 +51,6 @@ router.delete('/articles/:id',async(req,res)=>{
   res.json(await edition());
 });
 
-router.delete('/categories',async(req,res)=>{
-  const name=req.body?.name;
-  if(typeof name!=='string'||slug(name)===slug(home))return res.sendStatus(400);
-  try{
-    const result=await query('DELETE FROM categories WHERE name=? AND NOT EXISTS (SELECT 1 FROM articles WHERE category=?) AND NOT EXISTS (SELECT 1 FROM article_extra_categories WHERE category=?)',name,name,name);
-    if(!result.affectedRows)return res.sendStatus(409);
-  }catch(error){
-    if(error.code==='ER_ROW_IS_REFERENCED_2')return res.sendStatus(409);
-    throw error;
-  }
-  res.json(await edition());
-});
-
-router.put('/categories',async(req,res)=>{
-  const {name,previous}=req.body??{};
-  if(typeof previous!=='string'||slug(previous)===slug(home)||typeof name!=='string'||
-    !slug(name)||name!==name.trim()||name.length>40||slug(name)==='categorias')return res.sendStatus(400);
-  try{
-    await transaction(async run=>{
-      // Liberar el slug anterior permite corregir solo mayúsculas o tildes.
-      const current=await run('UPDATE categories SET slug=? WHERE name=?',randomUUID(),previous);
-      if(!current.affectedRows)throw Error('stale');
-      await run('INSERT INTO categories(name,slug) VALUES(?,?)',name,slug(name));
-      await run('UPDATE articles SET category=?, version=version+1 WHERE category=?',name,previous);
-      await run('UPDATE articles SET version=version+1 WHERE id IN (SELECT article_id FROM article_extra_categories WHERE category=?)',previous);
-      await run('UPDATE article_extra_categories SET category=? WHERE category=?',name,previous);
-      await run('DELETE FROM categories WHERE name=?',previous);
-    });
-  }catch(error){
-    if(error.message==='stale'||error.code==='ER_DUP_ENTRY'||error.message.includes('UNIQUE constraint'))return res.sendStatus(409);
-    throw error;
-  }
-  res.json(await edition());
-});
 async function save(req,res) {
   const id=req.params.id || randomUUID();
   const input=req.body;

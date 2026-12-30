@@ -4,7 +4,7 @@ const owner = import.meta.env.VITE_PRIVACY_OWNER;
 const address = import.meta.env.VITE_PRIVACY_ADDRESS;
 const email = import.meta.env.VITE_PRIVACY_EMAIL;
 
-export function Footer({categories,link}) {
+export function Footer({categories,label,link}) {
   return <footer className="journal-footer">
     <div className="shell">
       <div className="footer-main">
@@ -12,7 +12,7 @@ export function Footer({categories,link}) {
           <p>Actualidad del campo, las economías regionales y los mercados.</p>
         </div>
         <nav aria-label="Secciones al pie"><h2>Secciones</h2>
-          {categories.map(name=><a key={name} href={link(name)}>{name}</a>)}
+          {categories.map(name=><a key={name} href={link(name)}>{label(name)}</a>)}
         </nav>
         <nav aria-label="Información del sitio"><h2>El diario</h2>
           <a href={location.hostname.endsWith(".github.io")?"#privacidad":"/privacidad"}>Política de privacidad</a>
