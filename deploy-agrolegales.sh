@@ -12,12 +12,18 @@ checksites(){
  curl --max-time 8 --resolve "$d:443:127.0.0.1" -so /dev/null -w "$d %{http_code}\n" https://$d/
  done
 }
-if [[ ${1:-} == tls ]]; then
+if [[ ${1:-} == tls || ${1:-} == editor ]]; then
  test -L "$link" && test "$(readlink "$link")" = "$site" || exit 1
  grep -q 'agrolegales.online' "$site"
+ if [[ $1 == tls ]];then
  certbot certonly --webroot -w "$dir/acme" --cert-name "$domain" -d "$domain" -d www.$domain --non-interactive --keep-until-expiring --deploy-hook 'nginx -t && systemctl reload nginx'
+ fi
+ test -s "$cert/fullchain.pem"
+ test -s /root/agrolegales-admin.txt
+ grep -Eq "^ADMIN_HASH=[a-f0-9]{32}:[a-f0-9]{128}$" "$env"
  cp "$site" "$dir/http.conf"
  cat > "$site" <<'EOF'
+limit_req_zone $server_name zone=agrolegales_login:1m rate=1r/s;
 server {
  listen 80;
  server_name agrolegales.online www.agrolegales.online;
@@ -30,12 +36,29 @@ server {
  ssl_certificate /etc/letsencrypt/live/agrolegales.online/fullchain.pem;
  ssl_certificate_key /etc/letsencrypt/live/agrolegales.online/privkey.pem;
  if ($host = www.agrolegales.online) { return 301 https://agrolegales.online$request_uri; }
- if ($request_method !~ ^(GET|HEAD)$) { return 405; }
  add_header X-Content-Type-Options nosniff always;
- add_header X-Frame-Options SAMEORIGIN always;
- location ~* ^/redactor { return 404; }
- location ~* ^/api/(?!edition/?$|edition/photo/[a-z0-9-]+$|mercados$) { return 404; }
+ add_header X-Frame-Options DENY always;
+ add_header Referrer-Policy same-origin always;
+ add_header Content-Security-Policy "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" always;
+ proxy_set_header Host $host;
+ proxy_set_header X-Forwarded-For $remote_addr;
+ proxy_set_header X-Forwarded-Proto $scheme;
+ proxy_set_header Forwarded "";
+ location = /api/edition/login {
+   if ($request_method != POST) { return 405; }
+   client_max_body_size 2k;
+   limit_req zone=agrolegales_login burst=4 nodelay;
+   limit_req_status 429;
+   proxy_pass http://127.0.0.1:3017;
+ }
+ location ~ ^/api/edition/(logout|categories|articles(/[a-zA-Z0-9-]+)?)$ {
+   if ($request_method !~ ^(POST|PUT|DELETE)$) { return 405; }
+   client_max_body_size 12m;
+   proxy_pass http://127.0.0.1:3017;
+ }
+ location ~* ^/api/(?!edition/?$|edition/session$|edition/photo/[a-z0-9-]+$|mercados$) { return 404; }
  location / {
+ if ($request_method !~ ^(GET|HEAD)$) { return 405; }
  proxy_set_header Host $host;
  proxy_set_header X-Forwarded-For $remote_addr;
  proxy_set_header X-Forwarded-Proto $scheme;
@@ -44,10 +67,43 @@ server {
 }
 EOF
  if ! nginx -t; then cp "$dir/http.conf" "$site";exit 1;fi
+ if ! grep -qx ADMIN_HTTPS=true "$env"; then
+   grep -qx ADMIN_HTTPS=false "$env"
+   sed -i 's/^ADMIN_HTTPS=false$/ADMIN_HTTPS=true/' "$env"
+   systemctl restart agrolegales
+ fi
+ curl --retry 6 --retry-connrefused --retry-delay 1 -fsS -H "Host: $domain" -H "X-Forwarded-Proto: https" http://127.0.0.1:3017/api/edition/session | grep -q '"authenticated":false'
  systemctl reload nginx
  sleep 2
  checksites
  for p in / /api/edition /redactor /api/edition/session;do curl --resolve "$domain:443:127.0.0.1" -so /dev/null -w "$p %{http_code}\n" "https://$domain$p";done
+ python3 - <<'PY'
+import http.client,json,ssl
+host='agrolegales.online'
+class Local(http.client.HTTPSConnection):
+    def connect(self):
+        import socket
+        self.sock=ssl.create_default_context().wrap_socket(socket.create_connection(('127.0.0.1',443),timeout=10),server_hostname=host)
+def check(path,status,body=None,cookie='',origin='https://'+host):
+    conn=Local(host,timeout=10)
+    conn.request('GET' if body is None else 'POST','/api/edition/'+path,None if body is None else json.dumps(body),{'Content-Type':'application/json','Origin':origin,'Cookie':cookie})
+    r=conn.getresponse()
+    data=r.read()
+    print(path,r.status)
+    if r.status!=status: raise RuntimeError(path)
+    return r.getheader('Set-Cookie',''),data
+check('articles',401,{})
+check('categories',401,{})
+check('login',403,{},origin='https://example.invalid')
+with open('/root/agrolegales-admin.txt') as f:
+    header,_=check('login',204,dict(username='admin',password=f.read().strip()))
+if not all(x in header for x in ('Secure','HttpOnly','SameSite=Strict')): raise RuntimeError('cookie')
+cookie=header.split(';')[0]
+if not json.loads(check('session',200,cookie=cookie)[1])['authenticated']: raise RuntimeError('session')
+check('logout',204,{},cookie)
+if json.loads(check('session',200,cookie=cookie)[1])['authenticated']: raise RuntimeError('logout')
+print('OK HTTPS + session + logout')
+PY
  exit
 fi
 nginx -t
