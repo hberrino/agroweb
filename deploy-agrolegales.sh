@@ -62,7 +62,12 @@ mysql -NBe "select count(*) from mysql.user where user='agrolegales';select coun
 mysql -e 'SELECT 1'
 useradd --system --user-group -M -d "$dir" -s /usr/sbin/nologin agrolegales
 mkdir -m755 "$dir" "$dir/acme"
-cp -R backend frontend database node_modules package*.json "$dir/"
+mkdir -p "$dir/database" "$dir/frontend" "$dir/backend"
+cp database/001-edition.sql "$dir/database/"
+cp -R backend/src backend/package.json "$dir/backend/"
+cp -R frontend/dist frontend/package.json "$dir/frontend/"
+cp -R node_modules package*.json "$dir/"
+if [[ -d backend/node_modules ]]; then cp -R backend/node_modules "$dir/backend/";fi
 install -m644 /var/lib/mysql/public_key.pem "$dir/mysql-public.pem"
 umask 077
 dbpass=$(openssl rand -hex 32)aB7_
@@ -90,7 +95,7 @@ CREATE USER 'agrolegales'@'127.0.0.1' IDENTIFIED BY '$dbpass';
 GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,REFERENCES ON agrolegales.* TO 'agrolegales'@'127.0.0.1';
 EOF
 mysql agrolegales <database/001-edition.sql
-mysql agrolegales <seed.sql
+mysql agrolegales <database/002-notas-iniciales.sql
 mysql agrolegales -e 'select count(*) as notas from articles'
 umask 022
 cat > "$unit" <<EOF
